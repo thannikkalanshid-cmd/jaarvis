@@ -52,6 +52,19 @@ class Settings(BaseSettings):
         validation_alias=AliasChoices("TEMPERATURE", "JARVIS_TEMPERATURE"),
     )
     ai_timeout_seconds: float = Field(default=30.0, gt=0.0)
+    wake_word: str = Field(
+        default="hey jarvis",
+        validation_alias=AliasChoices("WAKE_WORD", "JARVIS_WAKE_WORD"),
+    )
+    continuous_mode: bool = Field(
+        default=True,
+        validation_alias=AliasChoices("CONTINUOUS_MODE", "JARVIS_CONTINUOUS_MODE"),
+    )
+    sleep_timeout_seconds: int = Field(
+        default=300,
+        ge=1,
+        validation_alias=AliasChoices("SLEEP_TIMEOUT", "JARVIS_SLEEP_TIMEOUT"),
+    )
 
     @field_validator("log_dir", "memory_database_path")
     @classmethod
